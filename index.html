@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>বেকতি হিসাবী - অফিসিয়াল মেমো সহ</title>
+    <!-- html2pdf.js লাইব্রেরি -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans Bengali', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e9dccd 0%, #d9c8ae 100%);
+            min-height: 100vh;
+            padding: 24px 20px;
+        }
+
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #2e241f;
+            border-radius: 60px;
+            padding: 20px 30px;
+            margin-bottom: 36px;
+            color: #fef0da;
+            text-align: center;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+        }
+        .header h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        .header p {
+            opacity: 0.85;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+        .fb-link-header {
+            margin-top: 15px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #3b5998;
+            padding: 8px 22px;
+            border-radius: 50px;
+            transition: 0.2s;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .fb-link-header:hover {
+            background: #2d4373;
+            transform: scale(1.02);
+        }
+
+        .players-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 32px;
+        }
+
+        .bekti-card {
+            flex: 1;
+            min-width: 360px;
+            background: #fffef7;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+            border: 1px solid #f7e5cd;
+        }
+        .bekti-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card-top {
+            background: #f7ede1;
+            padding: 18px 24px;
+            border-bottom: 3px solid #ddb582;
+        }
+        .name-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .name-input-wrapper {
+            flex: 2;
+            min-width: 150px;
+        }
+        .name-input-wrapper label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #7b5a3a;
+            margin-bottom: 4px;
+        }
+        .name-input {
+            font-size: 1.3rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 2px solid #e7caa0;
+            background: white;
+            width: 100%;
+            color: #3b2a1c;
+            transition: 0.2s;
+        }
+        .name-input:focus {
+            outline: none;
+            border-color: #b47c44;
+            box-shadow: 0 0 0 3px rgba(180,124,68,0.2);
+        }
+
+        .total-stats {
+            background: #e7d6c0;
+            border-radius: 48px;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .total-stats span:first-child {
+            font-weight: bold;
+            color: #4f3a24;
+        }
+        .total-mon-kg-gram {
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: #2e241f;
+            padding: 5px 18px;
+            border-radius: 60px;
+            color: #ffeaC4;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .input-area {
+            padding: 20px 24px 16px;
+            background: #ffffff;
+        }
+        .dual-input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .kg-field, .gram-field {
+            flex: 1;
+            min-width: 110px;
+        }
+        .kg-field label, .gram-field label {
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #7e5a38;
+            display: block;
+            margin-bottom: 6px;
+        }
+        .kg-field input, .gram-field input {
+            width: 100%;
+            padding: 12px 12px;
+            font-size: 1rem;
+            border: 2px solid #e7caa0;
+            border-radius: 40px;
+            background: white;
+            text-align: center;
+            font-weight: 500;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .add-btn {
+            flex: 2;
+            background: #2f6b47;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .reset-card-btn {
+            flex: 1;
+            background-color: #b6684a;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .history-area {
+            background: #fcf8f0;
+            margin: 12px 18px 22px 18px;
+            border-radius: 32px;
+            padding: 12px 8px 8px 8px;
+            border: 1px solid #f0e0cc;
+        }
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 16px;
+            font-weight: bold;
+            color: #795f3e;
+            border-bottom: 2px solid #f1e2ce;
+            margin-bottom: 12px;
+        }
+        .history-list {
+            max-height: 340px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .history-item {
+            background: white;
+            margin: 8px 10px;
+            padding: 10px 16px;
+            border-radius: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border: 1px solid #f2e2cf;
+        }
+        .serial-badge {
+            background: #e7dbbc;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 40px;
+            font-weight: 800;
+            color: #4a3622;
+        }
+        .description-only {
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: #eef0e5;
+            padding: 6px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            color: #1f5f37;
+            flex: 2;
+            text-align: center;
+        }
+        .delete-history {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #b96848;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        .empty-log {
+            text-align: center;
+            padding: 24px;
+            color: #c0a07a;
+            font-style: italic;
+        }
+
+        .global-stats {
+            background: #2e241f;
+            border-radius: 60px;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            color: #ffefcf;
+            margin-top: 12px;
+        }
+        .global-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .global-amount {
+            background: #f9e0a0;
+            color: #2e241f;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-align: center;
+        }
+        .pdf-download-btn {
+            background: #c0392b;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .pdf-download-btn:hover {
+            background: #a93226;
+            transform: scale(1.02);
+        }
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 0.75rem;
+            color: #5e4a32;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .fb-footer {
+            background: #3b5998;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        @media (max-width: 760px) {
+            .global-amount { font-size: 1rem; padding: 5px 12px; }
+            .history-item { flex-direction: column; align-items: stretch; text-align: center; }
+            .global-stats { flex-direction: column; text-align: center; }
+        }
+        .input-hint {
+            font-size: 0.7rem;
+            color: #b68b60;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* ============= অফিসিয়াল A4 PDF মেমো স্টাইল ============= */
+        .official-memo {
+            width: 210mm;
+            min-height: 297mm;
+            background: white;
+            margin: 0 auto;
+            padding: 15mm 18mm;
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans Bengali', sans-serif;
+            box-sizing: border-box;
+            line-height: 1.5;
+            color: #1e2a2e;
+        }
+        /* হেডার সেকশন */
+        .memo-header {
+            text-align: center;
+            border-bottom: 3px solid #b6684a;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .memo-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #2e241f;
+            letter-spacing: 2px;
+        }
+        .memo-logo span {
+            color: #b6684a;
+            font-size: 32px;
+        }
+        .memo-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1f5f37;
+            margin: 12px 0 8px;
+            background: #f7ede1;
+            display: inline-block;
+            padding: 6px 28px;
+            border-radius: 50px;
+            letter-spacing: 1px;
+        }
+        .memo-ref {
+            font-size: 13px;
+            color: #6b5a48;
+            margin-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px dashed #e0cfb6;
+            padding-top: 10px;
+            margin-top: 12px;
+        }
+        /* ব্যক্তি সেকশন */
+        .person-memo-section {
+            margin-bottom: 30px;
+            border: 1px solid #e8d9c8;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fffefb;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .person-memo-header {
+            background: #f3ecdf;
+            padding: 10px 18px;
+            border-bottom: 2px solid #ddb582;
+        }
+        .person-memo-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #3b2a1c;
+        }
+        .memo-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .memo-table th {
+            background: #e7d6c0;
+            padding: 10px 8px;
+            font-weight: 700;
+            color: #2e241f;
+            border: 1px solid #d4c2a8;
+            font-size: 14px;
+        }
+        .memo-table td {
+            padding: 9px 8px;
+            border: 1px solid #e2d4c2;
+            text-align: center;
+            font-size: 13px;
+        }
+        .total-box {
+            background: #faf3e8;
+            padding: 10px 18px;
+            text-align: right;
+            font-weight: bold;
+            font-size: 16px;
+            border-top: 1px solid #e0cfb6;
+        }
+        .combined-box {
+            background: #2e241f;
+            color: #ffefcf;
+            padding: 14px 20px;
+            border-radius: 40px;
+            text-align: center;
+            margin: 20px 0 18px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .signature-area {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #d4c2a8;
+            font-size: 13px;
+        }
+        .signature-box {
+            text-align: center;
+            width: 45%;
+        }
+        .signature-line {
+            margin-top: 35px;
+            border-top: 1px solid #9a8870;
+            width: 80%;
+            display: inline-block;
+        }
+        .memo-footer {
+            text-align: center;
+            font-size: 10px;
+            color: #9a8870;
+            margin-top: 20px;
+        }
+        @media print {
+            body { background: white; padding: 0; margin: 0; }
+            .dashboard, .global-stats, .players-grid, .header, footer, .pdf-download-btn { display: none; }
+            .official-memo { margin: 0; padding: 15mm; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="header">
+        <h1>🌾 বেকতি হিসাবী (মন + কেজি + গ্রাম) 🌾</h1>
+        <p>মোট অংশে মন, কেজি ও গ্রাম তিনটিই দেখাবে | অফিসিয়াল A4 মেমো ডাউনলোড করুন</p>
+        <a href="https://www.facebook.com/share/18aCD1PJvL/" target="_blank" class="fb-link-header">
+            <span>📘</span> আমাদের ফেসবুক পেজ
+        </a>
+    </div>
+
+    <div class="players-grid" id="playersGrid"></div>
+
+    <div class="global-stats" id="globalStatsArea">
+        <div class="global-label">👥 দুইজনের মোট (সমন্বিত) :</div>
+        <div class="global-amount" id="totalCombinedDisplay">০ মন ০ কেজি ০ গ্রাম</div>
+        <button class="pdf-download-btn" id="pdfDownloadBtn">📄 অফিসিয়াল A4 মেমো ডাউনলোড</button>
+    </div>
+    <footer>
+        <span>⚡ এন্ট্রি যোগ করুন, তারপর পেশাদার PDF মেমো ডাউনলোড করুন।</span>
+        <a href="https://www.facebook.com/share/18aCD1PJvL/" target="_blank" class="fb-footer">
+            📘 ফেসবুকে ফলো করুন
+        </a>
+    </footer>
+</div>
+
+<script>
+    // ----- কনফিগারেশন -----
+    const KG_PER_MAUND = 40;
+    
+    let playersStore = {
+        player1: { id: "player1", name: "রহিম", entries: [] },
+        player2: { id: "player2", name: "করিম", entries: [] }
+    };
+    let containers = { player1: null, player2: null };
+
+    function getTotalKgByPlayer(playerKey) {
+        const player = playersStore[playerKey];
+        if (!player) return 0;
+        let total = 0;
+        for (let entry of player.entries) {
+            total += (entry.kg || 0) + ((entry.gram || 0) / 1000);
+        }
+        return parseFloat(total.toFixed(3));
+    }
+
+    function formatMonKgGramFromTotalKg(totalKg) {
+        if (totalKg === 0) return "০ মন ০ কেজি ০ গ্রাম";
+        const maund = totalKg / KG_PER_MAUND;
+        const integerMon = Math.floor(maund);
+        const remainingKgVal = totalKg - (integerMon * KG_PER_MAUND);
+        let kgPartInt = Math.floor(remainingKgVal);
+        let gramPart = Math.round((remainingKgVal - kgPartInt) * 1000);
+        if (gramPart >= 1000) {
+            kgPartInt += Math.floor(gramPart / 1000);
+            gramPart = gramPart % 1000;
+        }
+        let parts = [];
+        if (integerMon > 0) parts.push(`${integerMon} মন`);
+        if (kgPartInt > 0) parts.push(`${kgPartInt} কেজি`);
+        if (gramPart > 0) parts.push(`${gramPart} গ্রাম`);
+        if (parts.length === 0) return "০ কেজি";
+        return parts.join(' ');
+    }
+
+    function getOnlyKgGramDescription(kgValue, gramValue) {
+        let kgNum = parseFloat(kgValue) || 0;
+        let gramNum = parseFloat(gramValue) || 0;
+        if (gramNum >= 1000) {
+            let extraKg = Math.floor(gramNum / 1000);
+            kgNum += extraKg;
+            gramNum = gramNum % 1000;
+        }
+        let parts = [];
+        if (kgNum > 0) {
+            let kgDisplay = (kgNum % 1 === 0) ? kgNum.toString() : kgNum.toFixed(2);
+            parts.push(`${kgDisplay} কেজি`);
+        }
+        if (gramNum > 0) parts.push(`${gramNum} গ্রাম`);
+        if (parts.length === 0) return "০ কেজি";
+        return parts.join(' ');
+    }
+
+    function getPlayerTotalFormatted(playerKey) {
+        return formatMonKgGramFromTotalKg(getTotalKgByPlayer(playerKey));
+    }
+
+    function renderPlayer(playerKey, containerElement) {
+        if (!containerElement) return;
+        const player = playersStore[playerKey];
+        const nameInput = containerElement.querySelector('.name-input');
+        if (nameInput && nameInput.value !== player.name) nameInput.value = player.name;
+        const totalSpan = containerElement.querySelector('.total-mon-kg-gram');
+        if (totalSpan) totalSpan.innerHTML = `📦 মোট: ${getPlayerTotalFormatted(playerKey)}`;
+        
+        const historyDiv = containerElement.querySelector('.history-list');
+        if (!historyDiv) return;
+        if (player.entries.length === 0) {
+            historyDiv.innerHTML = `<div class="empty-log">📭 এখনো কোনো কেজি/গ্রাম যোগ করা হয়নি</div>`;
+        } else {
+            historyDiv.innerHTML = '';
+            player.entries.forEach((entry, idx) => {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <div class="serial-badge">${idx+1}</div>
+                    <div class="description-only">${getOnlyKgGramDescription(entry.kg, entry.gram)}</div>
+                    <button class="delete-history" data-entry-id="${entry.uniqueId}" data-player="${playerKey}">🗑️</button>
+                `;
+                historyDiv.appendChild(item);
+            });
+            document.querySelectorAll(`.delete-history[data-player="${playerKey}"]`).forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const entryId = btn.getAttribute('data-entry-id');
+                    if (entryId) deleteEntry(playerKey, entryId);
+                });
+            });
+        }
+        updateGlobalTotal();
+    }
+
+    function deleteEntry(playerKey, entryId) {
+        playersStore[playerKey].entries = playersStore[playerKey].entries.filter(e => e.uniqueId != entryId);
+        saveToLocalStorage();
+        renderPlayer(playerKey, containers[playerKey]);
+        updateGlobalTotal();
+    }
+
+    function addKgGram(playerKey, kg, gram) {
+        let kgNum = parseFloat(kg) || 0;
+        let gramNum = parseFloat(gram) || 0;
+        if (kgNum === 0 && gramNum === 0) { alert("কেজি অথবা গ্রাম লিখুন"); return false; }
+        if (kgNum < 0 || gramNum < 0) { alert("ঋণাত্মক মান নিষেধ"); return false; }
+        if (gramNum >= 1000) { kgNum += Math.floor(gramNum / 1000); gramNum = gramNum % 1000; }
+        playersStore[playerKey].entries.push({
+            uniqueId: Date.now() + Math.random() + playerKey,
+            kg: parseFloat(kgNum.toFixed(2)),
+            gram: parseFloat(gramNum.toFixed(0))
+        });
+        const container = containers[playerKey];
+        if (container) {
+            container.querySelector('.kg-input').value = '';
+            container.querySelector('.gram-input').value = '';
+            renderPlayer(playerKey, container);
+        }
+        saveToLocalStorage();
+        return true;
+    }
+
+    function resetEntries(playerKey) {
+        if (confirm(`${playersStore[playerKey].name} এর সব ডাটা মুছবেন?`)) {
+            playersStore[playerKey].entries = [];
+            renderPlayer(playerKey, containers[playerKey]);
+            saveToLocalStorage();
+            updateGlobalTotal();
+        }
+    }
+
+    function updateGlobalTotal() {
+        const totalKg = getTotalKgByPlayer('player1') + getTotalKgByPlayer('player2');
+        document.getElementById('totalCombinedDisplay').innerHTML = formatMonKgGramFromTotalKg(totalKg);
+    }
+
+    function handleNameChange(playerKey, newName) {
+        if (!newName.trim()) return;
+        playersStore[playerKey].name = newName.trim();
+        saveToLocalStorage();
+        renderPlayer(playerKey, containers[playerKey]);
+    }
+
+    function saveToLocalStorage() {
+        localStorage.setItem('bekti_data_official', JSON.stringify({
+            player1: { name: playersStore.player1.name, entries: playersStore.player1.entries },
+            player2: { name: playersStore.player2.name, entries: playersStore.player2.entries }
+        }));
+    }
+
+    function loadFromLocalStorage() {
+        const raw = localStorage.getItem('bekti_data_official');
+        if (raw) {
+            try {
+                const data = JSON.parse(raw);
+                if (data.player1) {
+                    playersStore.player1.name = data.player1.name || "রহিম";
+                    playersStore.player1.entries = data.player1.entries.map(e => ({ ...e, uniqueId: e.uniqueId || Date.now()+Math.random() }));
+                }
+                if (data.player2) {
+                    playersStore.player2.name = data.player2.name || "করিম";
+                    playersStore.player2.entries = data.player2.entries.map(e => ({ ...e, uniqueId: e.uniqueId || Date.now()+Math.random() }));
+                }
+            } catch(e) {}
+        }
+    }
+
+    function buildUI() {
+        const grid = document.getElementById('playersGrid');
+        grid.innerHTML = '';
+        const players = [
+            { key: 'player1', defaultName: 'রহিম' },
+            { key: 'player2', defaultName: 'করিম' }
+        ];
+        players.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'bekti-card';
+            card.innerHTML = `
+                <div class="card-top">
+                    <div class="name-field">
+                        <div class="name-input-wrapper">
+                            <label>👤 নাম লিখুন</label>
+                            <input type="text" class="name-input" value="${playersStore[p.key].name}">
+                        </div>
+                        <div class="total-stats">
+                            <span>📊 মোট :</span>
+                            <div class="total-mon-kg-gram">০ মন ০ কেজি ০ গ্রাম</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-area">
+                    <div class="dual-input-group">
+                        <div class="kg-field"><label>⚖️ কেজি</label><input type="number" step="0.01" class="kg-input" placeholder="যেমন: ৫"></div>
+                        <div class="gram-field"><label>⚖️ গ্রাম</label><input type="number" step="1" class="gram-input" placeholder="যেমন: ৭০০"></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="add-btn">➕ যোগ করুন</button>
+                        <button class="reset-card-btn">🗑️ রিসেট</button>
+                    </div>
+                </div>
+                <div class="history-area">
+                    <div class="history-header"><span>ক্রমিক নং</span><span>বিবরণ (কেজি ও গ্রাম)</span><span></span></div>
+                    <div class="history-list"><div class="empty-log">লোড হচ্ছে...</div></div>
+                </div>
+            `;
+            grid.appendChild(card);
+            containers[p.key] = card;
+            const nameInp = card.querySelector('.name-input');
+            nameInp.addEventListener('change', (e) => handleNameChange(p.key, e.target.value));
+            card.querySelector('.add-btn').addEventListener('click', () => {
+                const kgV = card.querySelector('.kg-input').value;
+                const gV = card.querySelector('.gram-input').value;
+                addKgGram(p.key, kgV, gV);
+            });
+            card.querySelector('.reset-card-btn').addEventListener('click', () => resetEntries(p.key));
+            renderPlayer(p.key, card);
+        });
+    }
+
+    // ============= অফিসিয়াল A4 PDF মেমো জেনারেটর =============
+    function generateOfficialMemo() {
+        const p1 = playersStore.player1;
+        const p2 = playersStore.player2;
+        const totalKgCombined = getTotalKgByPlayer('player1') + getTotalKgByPlayer('player2');
+        const combinedFormatted = formatMonKgGramFromTotalKg(totalKgCombined);
+        const now = new Date();
+        const dateBengali = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
+        const timeStr = now.toLocaleTimeString('bn-BD');
+        
+        function buildTableRows(entries) {
+            if (entries.length === 0) return `</td><td colspan="3" style="text-align:center; padding: 20px;">কোনো এন্ট্রি নেই</td></td>`;
+            return entries.map((e, idx) => {
+                const desc = getOnlyKgGramDescription(e.kg, e.gram);
+                const totalKgEntry = ((e.kg || 0) + (e.gram / 1000)).toFixed(3);
+                return `<tr><td style="text-align:center">${idx+1}</td><td>${desc}</td><td style="text-align:center">${totalKgEntry} কেজি</td></tr>`;
+            }).join('');
+        }
+        
+        const memoHTML = `
+        <div class="official-memo">
+            <div class="memo-header">
+                <div class="memo-logo">🌾 <span>বেকতি হিসাব অফিস</span> 🌾</div>
+                <div class="memo-title">ব্যক্তিগত হিসাব বিবরণী</div>
+                <div class="memo-ref">
+                    <span>মেমো নং: BHA/${now.getFullYear()}/${Math.floor(Math.random()*1000)}</span>
+                    <span>তারিখ: ${dateBengali}</span>
+                </div>
+            </div>
+            
+            <!-- ব্যক্তি ১ -->
+            <div class="person-memo-section">
+                <div class="person-memo-header">
+                    <h3>👤 ${escapeHtml(p1.name)}</h3>
+                </div>
+                <table class="memo-table">
+                    <thead><tr><th>ক্রমিক নং</th><th>পরিমাণ (কেজি + গ্রাম)</th><th>মোট কেজি</th></tr></thead>
+                    <tbody>${buildTableRows(p1.entries)}</tbody>
+                </table>
+                <div class="total-box">📦 মোট পরিমাণ: ${getPlayerTotalFormatted('player1')}</div>
+            </div>
+            
+            <!-- ব্যক্তি ২ -->
+            <div class="person-memo-section">
+                <div class="person-memo-header">
+                    <h3>👤 ${escapeHtml(p2.name)}</h3>
+                </div>
+                <table class="memo-table">
+                    <thead><tr><th>ক্রমিক নং</th><th>পরিমাণ (কেজি + গ্রাম)</th><th>মোট কেজি</th></tr></thead>
+                    <tbody>${buildTableRows(p2.entries)}</tbody>
+                </table>
+                <div class="total-box">📦 মোট পরিমাণ: ${getPlayerTotalFormatted('player2')}</div>
+            </div>
+            
+            <div class="combined-box">
+                📊 দুইজনের সমন্বিত মোট: ${combinedFormatted}
+            </div>
+            
+            <div class="signature-area">
+                <div class="signature-box">
+                    <div class="signature-line"></div>
+                    <div>প্রদানকারীর স্বাক্ষর</div>
+                </div>
+                <div class="signature-box">
+                    <div class="signature-line"></div>
+                    <div>গ্রহীতার স্বাক্ষর</div>
+                </div>
+            </div>
+            <div class="memo-footer">
+                ※ এই মেমো কম্পিউটার জেনারেটেড, স্বাক্ষর ছাড়া বৈধ নয় ※<br>
+                জেনারেট করা হয়েছে: ${dateBengali}, ${timeStr} | ফেসবুক: /share/18aCD1PJvL
+            </div>
+        </div>
+        `;
+        
+        const container = document.createElement('div');
+        container.innerHTML = memoHTML;
+        const element = container.firstElementChild;
+        document.body.appendChild(element);
+        
+        const opt = {
+            margin: [0, 0, 0, 0],
+            filename: `Bekti_Memo_${now.getFullYear()}_${now.getMonth()+1}_${now.getDate()}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, letterRendering: true, useCORS: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save().then(() => {
+            document.body.removeChild(element);
+        }).catch(() => {
+            document.body.removeChild(element);
+            alert("PDF তৈরি করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+        });
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    document.getElementById('pdfDownloadBtn').addEventListener('click', () => {
+        if (playersStore.player1.entries.length === 0 && playersStore.player2.entries.length === 0) {
+            alert("কোনো এন্ট্রি নেই। প্রথমে কিছু কেজি/গ্রাম যোগ করুন।");
+            return;
+        }
+        generateOfficialMemo();
+    });
+    
+    loadFromLocalStorage();
+    buildUI();
+    updateGlobalTotal();
+</script>
+</body>
+</html>
